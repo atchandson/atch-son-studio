@@ -67,16 +67,6 @@
     .hatch-preview-serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 0.04em; }
     .hatch-preview-oldenglish { font-family: Georgia, 'Times New Roman', serif; font-weight: 900; font-style: italic; letter-spacing: 0.09em; }
     .hatch-preview-stencil { font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; }
-    .edit-mode [data-editable="true"] {
-      outline: 1px dashed rgba(245, 158, 11, 0.65);
-      outline-offset: 2px;
-      border-radius: 6px;
-      cursor: text;
-    }
-    .edit-mode [data-editable="true"]:focus {
-      outline: 2px solid #f59e0b;
-      background-color: rgba(245, 158, 11, 0.08);
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
@@ -112,34 +102,10 @@
     <ellipse cx="100" cy="123" rx="1.2" ry="3.5" fill="#0d1b2a"/>
   </svg>
 
-  <!-- 1. Preview Editor Toolbar -->
-  <div class="bg-gray-950 text-gray-200 text-xs border-b border-gray-800 px-4 py-2">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">PREVIEW MODE</span>
-        <span id="edit-status-text" class="text-gray-400">Click "Edit Text" to modify headings &amp; copy inline.</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-amber-300 font-semibold border border-gray-700">
-          Edit Text: OFF
-        </button>
-        <button type="button" onclick="openConfigModal()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white font-semibold border border-gray-700">
-          Pricing &amp; Copy
-        </button>
-        <button type="button" onclick="resetPreviewDefaults()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold border border-gray-700">
-          Reset
-        </button>
-        <button type="button" onclick="downloadUpdatedHtml()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">
-          Download HTML
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. Announcement Bar & Sticky Header -->
+  <!-- Announcement Bar & Sticky Header -->
   <div class="bg-amber-500 text-slate-950 text-xs sm:text-sm font-medium py-2 px-4 border-b border-amber-600/40">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
-      <div data-editable="true">422 First Ave, Petrolia, ON N0N 1R0 &bull; Local Pickup &amp; Lambton County Delivery</div>
+      <div>422 First Ave, Petrolia, ON N0N 1R0 &bull; Local Pickup &amp; Lambton County Delivery</div>
       <div class="flex flex-wrap items-center justify-center gap-2 font-semibold">
         <a href="tel:2264021719" class="hover:underline">(226) 402-1719</a>
         <span>&bull;</span>
@@ -152,7 +118,7 @@
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <button type="button" onclick="switchTab('overview')" class="flex items-center gap-3 text-left shrink-0 group">
         <div class="w-11 h-11 rounded-full overflow-hidden bg-[#0b0f19] border-2 border-amber-500/70 shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0">
-          <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Atch&amp;Son Embroidery &amp; Silk Screening Logo">
             <use href="#brand-svg-template"/>
           </svg>
         </div>
@@ -192,22 +158,22 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 sm:py-12">
 
-    <!-- 3. OVERVIEW TAB -->
+    <!-- OVERVIEW TAB -->
     <section id="tab-overview" class="tab-panel active space-y-12">
       <div class="text-center max-w-4xl mx-auto pt-4 pb-2 space-y-6">
         <div class="mx-auto w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden bg-[#0b0f19] border-4 border-amber-500/80 shadow-2xl shadow-amber-500/20 flex items-center justify-center relative">
-          <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Atch&amp;Son Embroidery &amp; Silk Screening Logo">
             <use href="#brand-svg-template"/>
           </svg>
         </div>
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span data-editable="true">Petrolia, Ontario &bull; No Massive Minimums &bull; Canada-Wide Shipping</span>
+          <span>Petrolia, Ontario &bull; No Massive Minimums &bull; Canada-Wide Shipping</span>
         </div>
-        <h1 id="hero-headline" data-editable="true" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+        <h1 id="hero-headline" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
           Precision Stitchwork, <span class="text-amber-500">$5 DTF Transfers</span> &amp; Custom 3D Prints
         </h1>
-        <p id="hero-subheadline" data-editable="true" class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        <p id="hero-subheadline" class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
           Crafted locally with honest pricing and zero massive minimums. Proudly serving Petrolia, Sarnia, London, Chatham &amp; across Canada.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -223,30 +189,30 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all shadow-xl">
           <div class="space-y-3">
-            <h3 class="text-xl font-bold text-white" data-editable="true">Commercial Embroidery + AI Estimator</h3>
-            <p class="text-sm text-gray-400 leading-relaxed" data-editable="true">Upload your artwork image to analyze stitch coverage, trims, and runtime across tees, hoodies, shorts, backpacks, and hats.</p>
+            <h3 class="text-xl font-bold text-white">Commercial Embroidery + AI Estimator</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">Upload your artwork image to analyze stitch coverage, trims, and runtime across tees, hoodies, shorts, backpacks, and hats.</p>
           </div>
           <button type="button" onclick="switchTab('embroidery')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-gray-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-semibold text-sm border border-gray-700 hover:border-amber-500 transition-all">Open AI Embroidery Calculator &rarr;</button>
         </div>
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all shadow-xl">
           <div class="space-y-3">
-            <h3 class="text-xl font-bold text-white" data-editable="true">$5 DTF Transfers &amp; Gang Sheets</h3>
-            <p class="text-sm text-gray-400 leading-relaxed" data-editable="true">DIY 12&Prime;&times;12&Prime; gang sheets with background removal &amp; per-image sizing, or Shop-Handled pressing with placement tabs.</p>
+            <h3 class="text-xl font-bold text-white">$5 DTF Transfers &amp; Gang Sheets</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">DIY 12&Prime;&times;12&Prime; gang sheets with background removal &amp; per-image sizing, or Shop-Handled pressing with placement tabs.</p>
           </div>
           <button type="button" onclick="switchTab('dtf')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-gray-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-semibold text-sm border border-gray-700 hover:border-amber-500 transition-all">Open DTF Estimator &rarr;</button>
         </div>
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all shadow-xl relative overflow-hidden">
           <span class="absolute top-4 right-4 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950">New</span>
           <div class="space-y-3">
-            <h3 class="text-xl font-bold text-white font-display" data-editable="true">3D Printing &amp; D&amp;D Creator</h3>
-            <p class="text-sm text-gray-400 leading-relaxed" data-editable="true">Build custom D&amp;D heroes or monsters with 8K resin scales, party bundle discounts, and instant email quotes.</p>
+            <h3 class="text-xl font-bold text-white font-display">3D Printing &amp; D&amp;D Creator</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">Build custom D&amp;D heroes or monsters with 8K resin scales, party bundle discounts, and instant email quotes.</p>
           </div>
           <button type="button" onclick="switchTab('printing')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm transition-all">Build D&amp;D Character &amp; Quote &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- 4. EMBROIDERY TAB -->
+    <!-- EMBROIDERY TAB -->
     <section id="tab-embroidery" class="tab-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-800 pb-5">
         <div>
@@ -392,7 +358,7 @@
       </div>
     </section>
 
-    <!-- 5. $5 DTF TRANSFERS TAB -->
+    <!-- $5 DTF TRANSFERS TAB -->
     <section id="tab-dtf" class="tab-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-800 pb-5">
         <div>
@@ -578,7 +544,7 @@
       </div>
     </section>
 
-    <!-- 6. 3D PRINTING & D&D CREATOR TAB -->
+    <!-- 3D PRINTING & D&D CREATOR TAB -->
     <section id="tab-printing" class="tab-panel space-y-8">
       <div class="border-b border-gray-800 pb-5">
         <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Custom Tabletop Fabrication &bull; 8K Resin Miniatures</div>
@@ -622,7 +588,7 @@
       </div>
     </section>
 
-    <!-- 7. ABOUT & CONTACT TAB -->
+    <!-- ABOUT & CONTACT TAB -->
     <section id="tab-about" class="tab-panel space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 space-y-3">
@@ -645,24 +611,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Config Modal -->
-  <div id="config-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#111827] border border-gray-700 rounded-2xl max-w-lg w-full p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
-        <h3 class="text-lg font-bold text-white">Pricing &amp; Copy Settings</h3>
-        <button type="button" onclick="closeConfigModal()" class="text-gray-400 hover:text-white">&#10005;</button>
-      </div>
-      <div class="space-y-3 text-sm">
-        <div><label class="block text-xs text-gray-400 mb-1">Hero Headline</label><input id="cfg-headline" type="text" class="w-full px-3 py-2 rounded-lg border" /></div>
-        <div><label class="block text-xs text-gray-400 mb-1">Hero Subheadline</label><textarea id="cfg-subheadline" rows="2" class="w-full px-3 py-2 rounded-lg border"></textarea></div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeConfigModal()" class="px-4 py-2 rounded-xl bg-gray-800 text-gray-200 text-sm">Cancel</button>
-        <button type="button" onclick="applyConfigModal()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Apply</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Quote Cart Drawer -->
   <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm"></div>
@@ -706,7 +654,6 @@
       { id: 'euro_stencil', name: 'Euro Stencil', cls: 'hatch-preview-stencil' }
     ];
 
-    let editMode = false;
     let embSelectedBlank = { name: 'Hoodies', cost: 16.97, hoops: 1 };
     let embArtworkCoverage = null;
     let embDecorationMode = 'artwork';
@@ -752,53 +699,6 @@
           ? 'nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950'
           : 'nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 border border-gray-800 text-gray-300';
       });
-    }
-
-    function toggleEditMode() {
-      editMode = !editMode;
-      document.body.classList.toggle('edit-mode', editMode);
-      document.querySelectorAll('[data-editable="true"]').forEach(el => el.setAttribute('contenteditable', editMode ? 'true' : 'false'));
-      document.getElementById('toggle-edit-btn').textContent = `Edit Text: ${editMode ? 'ON' : 'OFF'}`;
-      document.getElementById('edit-status-text').textContent = editMode
-        ? 'Editing ON — click any highlighted text to edit.'
-        : 'Click "Edit Text" to modify headings & copy inline.';
-    }
-
-    function openConfigModal() {
-      document.getElementById('cfg-headline').value = document.getElementById('hero-headline').textContent.trim();
-      document.getElementById('cfg-subheadline').value = document.getElementById('hero-subheadline').textContent.trim();
-      document.getElementById('config-modal').classList.remove('hidden');
-    }
-
-    function closeConfigModal() {
-      document.getElementById('config-modal').classList.add('hidden');
-    }
-
-    function applyConfigModal() {
-      document.getElementById('hero-headline').textContent = document.getElementById('cfg-headline').value.trim();
-      document.getElementById('hero-subheadline').textContent = document.getElementById('cfg-subheadline').value.trim();
-      closeConfigModal();
-      showToast('Updated preview copy!');
-    }
-
-    function downloadUpdatedHtml() {
-      try {
-        const clone = document.documentElement.cloneNode(true);
-        clone.querySelector('body')?.classList.remove('edit-mode');
-        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
-        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'atchson-embroidery-preview.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Downloaded updated HTML!');
-      } catch (err) {
-        showToast('Could not export HTML in this browser.');
-      }
     }
 
     // Embroidery logic
@@ -1441,36 +1341,6 @@
       if (!cart.length) { showToast('Add an item first!'); return; }
       const body = encodeURIComponent(cart.map(i => `- ${i.title} (${i.details}): $${i.price.toFixed(2)}`).join('\n'));
       window.location.href = `mailto:nathan@atchsonembroiderysilkscreening.com?subject=Quote%20Request&body=${body}`;
-    }
-
-    function resetPreviewDefaults() {
-      cart = [];
-      dtfPrints = [];
-      embArtworkCoverage = null;
-      embDecorationMode = 'artwork';
-      embLocationMode = 'front';
-      embFrontPosition = 'left';
-      embHatZone = 'front';
-      dtfMode = 'diy';
-      dtfShopLoc = 'front';
-      dtfShopFrontPos = 'left';
-      dtfShopHatZone = 'front';
-      dtfShopHatSides = { left: false, right: false };
-      dtfShopGearZone = 'front';
-      const q = document.getElementById('dtf-qty');
-      const im = document.getElementById('dtf-imgs-per');
-      if (q) q.value = '';
-      if (im) im.value = '';
-      setEmbDecorationMode('artwork');
-      setEmbLocation('front');
-      setDtfMode('diy');
-      renderDtfImagePanels();
-      renderDtfPrints();
-      recalcEmb();
-      recalcDtf();
-      recalcDnd();
-      renderCart();
-      showToast('Preview reset to defaults.');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
