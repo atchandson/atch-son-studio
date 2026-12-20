@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atch&amp;Son Embroidery &amp; 3D Studio | Interactive Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Cinzel', 'Georgia', 'serif']
+          },
+          colors: {
+            obsidian: '#0b0f19',
+            slatecard: '#111827',
+            slateborder: '#1f2937',
+            amberbrand: '#f59e0b',
+            amberhover: '#d97706'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="number"], input[type="text"], input[type="email"], select, textarea {
+      background-color: #0b0f19;
+      border-color: #374151;
+      color: #f9fafb;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 1px #f59e0b;
+    }
+    .hatch-preview-block { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hatch-preview-heavy { font-weight: 900; letter-spacing: 0.03em; text-transform: uppercase; }
+    .hatch-preview-collegiate { font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .hatch-preview-script { font-style: italic; font-weight: 700; letter-spacing: 0.04em; }
+    .hatch-preview-brush { font-style: italic; font-weight: 800; letter-spacing: 0.06em; }
+    .hatch-preview-serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 0.04em; }
+    .hatch-preview-oldenglish { font-family: Georgia, 'Times New Roman', serif; font-weight: 900; font-style: italic; letter-spacing: 0.09em; }
+    .hatch-preview-stencil { font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; }
+    .edit-mode [data-editable="true"] {
+      outline: 1px dashed rgba(245, 158, 11, 0.65);
+      outline-offset: 2px;
+      border-radius: 6px;
+      cursor: text;
+    }
+    .edit-mode [data-editable="true"]:focus {
+      outline: 2px solid #f59e0b;
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden bg-amber-500 text-slate-950 font-semibold text-sm px-5 py-3 rounded-xl shadow-2xl border border-amber-300 transition-all"></div>
+
+  <!-- Brand Emblem SVG Template -->
+  <svg id="brand-svg-template" class="hidden" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="topArc" d="M 30 100 A 70 70 0 0 1 170 100" />
+      <path id="bottomArc" d="M 24 100 A 76 76 0 0 0 176 100" />
+    </defs>
+    <circle cx="100" cy="100" r="96" fill="#0d1b2a" stroke="#c8a862" stroke-width="6"/>
+    <circle cx="100" cy="100" r="89" fill="none" stroke="#8a6d33" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="100" cy="100" r="62" fill="#09131e" stroke="#c8a862" stroke-width="2.5"/>
+    <text fill="#f4e6c2" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="14.5" letter-spacing="1.2">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">ATCH&amp;SON EMBROIDERY</textPath>
+    </text>
+    <text fill="#f4e6c2" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="14.5" letter-spacing="1.5">
+      <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">AND SILK SCREENING</textPath>
+    </text>
+    <circle cx="24" cy="100" r="3" fill="#e0c070"/>
+    <circle cx="176" cy="100" r="3" fill="#e0c070"/>
+    <path d="M88 55 L92 47 L100 52 L108 47 L112 55 Z" fill="#e0c070"/>
+    <path d="M62 128 C44 106, 48 64, 72 58" stroke="#e07a32" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M66 134 C40 112, 44 74, 68 64" stroke="#4da6b8" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M138 122 C154 104, 152 72, 134 62" stroke="#e07a32" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M68 68 L100 58 L132 68 L132 106 C132 126 116 140 100 148 C84 140 68 126 68 106 Z" fill="#639db2" stroke="#d4b46c" stroke-width="4"/>
+    <path d="M72 72 L100 63 L128 72 L128 104 C128 121 114 134 100 141 C86 134 72 121 72 104 Z" fill="none" stroke="#162a3d" stroke-width="1.5"/>
+    <text x="100" y="114" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="36" fill="#0d1b2a" stroke="#e0c070" stroke-width="1.5" letter-spacing="-2">A<tspan fill="#e0c070">&amp;</tspan><tspan fill="#e07a32">S</tspan></text>
+    <line x1="100" y1="118" x2="100" y2="156" stroke="#d9e2ec" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="100" cy="123" rx="1.2" ry="3.5" fill="#0d1b2a"/>
+  </svg>
+
+  <!-- 1. Preview Editor Toolbar -->
+  <div class="bg-gray-950 text-gray-200 text-xs border-b border-gray-800 px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">PREVIEW MODE</span>
+        <span id="edit-status-text" class="text-gray-400">Click "Edit Text" to modify headings &amp; copy inline.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-amber-300 font-semibold border border-gray-700">
+          Edit Text: OFF
+        </button>
+        <button type="button" onclick="openConfigModal()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white font-semibold border border-gray-700">
+          Pricing &amp; Copy
+        </button>
+        <button type="button" onclick="resetPreviewDefaults()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold border border-gray-700">
+          Reset
+        </button>
+        <button type="button" onclick="downloadUpdatedHtml()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">
+          Download HTML
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Announcement Bar & Sticky Header -->
+  <div class="bg-amber-500 text-slate-950 text-xs sm:text-sm font-medium py-2 px-4 border-b border-amber-600/40">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+      <div data-editable="true">422 First Ave, Petrolia, ON N0N 1R0 &bull; Local Pickup &amp; Lambton County Delivery</div>
+      <div class="flex flex-wrap items-center justify-center gap-2 font-semibold">
+        <a href="tel:2264021719" class="hover:underline">(226) 402-1719</a>
+        <span>&bull;</span>
+        <a href="mailto:nathan@atchsonembroiderysilkscreening.com" class="hover:underline">nathan@atchsonembroiderysilkscreening.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-gray-800/80">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button type="button" onclick="switchTab('overview')" class="flex items-center gap-3 text-left shrink-0 group">
+        <div class="w-11 h-11 rounded-full overflow-hidden bg-[#0b0f19] border-2 border-amber-500/70 shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0">
+          <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <use href="#brand-svg-template"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-lg sm:text-xl font-extrabold tracking-tight leading-none text-white">
+            Atch<span class="text-amber-500">&amp;</span>Son
+          </div>
+          <div class="text-[11px] text-gray-400 font-medium mt-0.5 hidden sm:block">Embroidery &amp; 3D Studio</div>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-1 bg-gray-900/90 border border-gray-800 p-1 rounded-full">
+        <button type="button" data-tab="overview" onclick="switchTab('overview')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow">Overview</button>
+        <button type="button" data-tab="embroidery" onclick="switchTab('embroidery')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all">Embroidery <span class="text-[10px] ml-1 px-1.5 py-0.5 rounded-full bg-gray-800 text-amber-400 border border-amber-500/30">AI Stitch</span></button>
+        <button type="button" data-tab="dtf" onclick="switchTab('dtf')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all">$5 DTF Transfers</button>
+        <button type="button" data-tab="printing" onclick="switchTab('printing')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all">3D Printing &amp; D&amp;D <span class="text-[10px] ml-1 px-1.5 py-0.5 rounded-full bg-gray-800 text-amber-400 border border-amber-500/30">Creator</span></button>
+        <button type="button" data-tab="about" onclick="switchTab('about')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all">About &amp; Contact</button>
+      </nav>
+
+      <button type="button" onclick="toggleCart(true)" class="shrink-0 flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl shadow-lg shadow-amber-500/10 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 7h13M10 21a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+        <span class="hidden sm:inline">Quote Cart</span>
+        <span id="cart-badge" class="bg-slate-950 text-amber-400 text-xs font-extrabold px-2 py-0.5 rounded-md min-w-[1.5rem] text-center">0</span>
+      </button>
+    </div>
+
+    <div class="lg:hidden flex items-center gap-2 overflow-x-auto px-4 pb-3 no-scrollbar">
+      <button type="button" data-tab="overview" onclick="switchTab('overview')" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950">Overview</button>
+      <button type="button" data-tab="embroidery" onclick="switchTab('embroidery')" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 border border-gray-800 text-gray-300">Embroidery (AI)</button>
+      <button type="button" data-tab="dtf" onclick="switchTab('dtf')" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 border border-gray-800 text-gray-300">$5 DTF Transfers</button>
+      <button type="button" data-tab="printing" onclick="switchTab('printing')" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 border border-gray-800 text-gray-300">3D Printing &amp; D&amp;D</button>
+      <button type="button" data-tab="about" onclick="switchTab('about')" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 border border-gray-800 text-gray-300">About</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 sm:py-12">
+
+    <!-- 3. OVERVIEW TAB -->
+    <section id="tab-overview" class="tab-panel active space-y-12">
+      <div class="text-center max-w-4xl mx-auto pt-4 pb-2 space-y-6">
+        <div class="mx-auto w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden bg-[#0b0f19] border-4 border-amber-500/80 shadow-2xl shadow-amber-500/20 flex items-center justify-center relative">
+          <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <use href="#brand-svg-template"/>
+          </svg>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span data-editable="true">Petrolia, Ontario &bull; No Massive Minimums &bull; Canada-Wide Shipping</span>
+        </div>
+        <h1 id="hero-headline" data-editable="true" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+          Precision Stitchwork, <span class="text-amber-500">$5 DTF Transfers</span> &amp; Custom 3D Prints
+        </h1>
+        <p id="hero-subheadline" data-editable="true" class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Crafted locally with honest pricing and zero massive minimums. Proudly serving Petrolia, Sarnia, London, Chatham &amp; across Canada.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button type="button" onclick="switchTab('embroidery')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition-all">
+            AI Embroidery Stitch Estimator
+          </button>
+          <button type="button" onclick="switchTab('dtf')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-semibold text-sm sm:text-base border border-gray-700 hover:border-amber-500/50 transition-all">
+            Build $5 DTF Gang Sheet
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all shadow-xl">
+          <div class="space-y-3">
+            <h3 class="text-xl font-bold text-white" data-editable="true">Commercial Embroidery + AI Estimator</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-editable="true">Upload your artwork image to analyze stitch coverage, trims, and runtime across tees, hoodies, shorts, backpacks, and hats.</p>
+          </div>
+          <button type="button" onclick="switchTab('embroidery')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-gray-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-semibold text-sm border border-gray-700 hover:border-amber-500 transition-all">Open AI Embroidery Calculator &rarr;</button>
+        </div>
+        <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all shadow-xl">
+          <div class="space-y-3">
+            <h3 class="text-xl font-bold text-white" data-editable="true">$5 DTF Transfers &amp; Gang Sheets</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-editable="true">DIY 12&Prime;&times;12&Prime; gang sheets with background removal &amp; per-image sizing, or Shop-Handled pressing with placement tabs.</p>
+          </div>
+          <button type="button" onclick="switchTab('dtf')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-gray-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-semibold text-sm border border-gray-700 hover:border-amber-500 transition-all">Open DTF Estimator &rarr;</button>
+        </div>
+        <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all shadow-xl relative overflow-hidden">
+          <span class="absolute top-4 right-4 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950">New</span>
+          <div class="space-y-3">
+            <h3 class="text-xl font-bold text-white font-display" data-editable="true">3D Printing &amp; D&amp;D Creator</h3>
+            <p class="text-sm text-gray-400 leading-relaxed" data-editable="true">Build custom D&amp;D heroes or monsters with 8K resin scales, party bundle discounts, and instant email quotes.</p>
+          </div>
+          <button type="button" onclick="switchTab('printing')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm transition-all">Build D&amp;D Character &amp; Quote &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EMBROIDERY TAB -->
+    <section id="tab-embroidery" class="tab-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-800 pb-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">AI Stitch Counter &bull; Commercial Embroidery</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Commercial Embroidery Quote &amp; AI Stitch Estimator</h2>
+          <p class="text-sm text-gray-400 mt-1 max-w-3xl">Upload artwork for stitch analysis or select Lettering Only with Hatch 3 digitizing fonts.</p>
+        </div>
+      </div>
+
+      <div class="bg-[#111827] border border-gray-800 rounded-2xl p-5 space-y-3">
+        <div class="text-sm font-bold text-white">Select Apparel Item</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5" id="emb-blank-grid">
+          <button type="button" onclick="selectEmbBlank('Tees', 8.50, 1, this)" class="emb-blank-btn text-left p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 transition-all"><div class="font-bold text-sm text-white">Tees</div><div class="text-[11px] text-gray-400 mt-0.5">Cotton / Tee</div></button>
+          <button type="button" onclick="selectEmbBlank('Hoodies', 16.97, 1, this)" class="emb-blank-btn active text-left p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 transition-all"><div class="font-bold text-sm text-white">Hoodies</div><div class="text-[11px] text-gray-400 mt-0.5">Pullover Fleece</div></button>
+          <button type="button" onclick="selectEmbBlank('Crewnecks', 15.50, 1, this)" class="emb-blank-btn text-left p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 transition-all"><div class="font-bold text-sm text-white">Crewnecks</div><div class="text-[11px] text-gray-400 mt-0.5">Sweatshirt</div></button>
+          <button type="button" onclick="selectEmbBlank('Polos', 13.50, 1, this)" class="emb-blank-btn text-left p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 transition-all"><div class="font-bold text-sm text-white">Polos</div><div class="text-[11px] text-gray-400 mt-0.5">Work / Golf</div></button>
+          <button type="button" onclick="selectEmbBlank('Jackets', 28.00, 2, this)" class="emb-blank-btn text-left p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 transition-all"><div class="font-bold text-sm text-white">Jackets</div><div class="text-[11px] text-gray-400 mt-0.5">Outerwear</div></button>
+          <button type="button" onclick="selectEmbBlank('Shorts', 11.50, 1, this)" class="emb-blank-btn text-left p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 transition-all"><div class="font-bold text-sm text-white">Shorts</div><div class="text-[11px] text-gray-400 mt-0.5">Athletic / Lounge</div></button>
+          <button type="button" onclick="selectEmbBlank('Backpacks', 24.00, 2, this)" class="emb-blank-btn text-left p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 transition-all"><div class="font-bold text-sm text-white">Backpacks</div><div class="text-[11px] text-gray-400 mt-0.5">Gear Pack / Bag</div></button>
+          <button type="button" onclick="selectEmbBlank('Hats', 9.50, 1, this)" class="emb-blank-btn text-left p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 transition-all"><div class="font-bold text-sm text-white">Hats</div><div class="text-[11px] text-gray-400 mt-0.5">Cap / Beanie</div></button>
+          <button type="button" onclick="selectEmbBlank('Customer Blank', 0.00, 1, this)" class="emb-blank-btn col-span-2 sm:col-span-4 lg:col-span-8 text-left p-2.5 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 transition-all"><div class="font-bold text-xs text-white">Customer Blank <span class="font-normal text-gray-400">&mdash; Bring Your Own Garment</span></div></button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-[#111827] border border-gray-800 rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">Decoration Option</h3>
+              <span class="text-xs text-amber-400">Artwork or Lettering ($10/side)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="emb-mode-artwork" onclick="setEmbDecorationMode('artwork')" class="p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all"><div class="text-xs font-bold text-white">Logo / Artwork</div><div class="text-[11px] text-gray-400">AI stitch count &amp; digitizing</div></button>
+              <button type="button" id="emb-mode-lettering" onclick="setEmbDecorationMode('lettering')" class="p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 text-left transition-all"><div class="text-xs font-bold text-white">Lettering Only</div><div class="text-[11px] text-gray-400">$10 / side &bull; Hatch 3 fonts</div></button>
+            </div>
+          </div>
+
+          <div id="emb-artwork-card" class="bg-[#111827] border border-gray-800 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Artwork Upload</h3>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">Ready for Artwork</span>
+            </div>
+            <label class="block border-2 border-dashed border-gray-700 hover:border-amber-500/70 rounded-xl p-6 text-center cursor-pointer bg-[#0b0f19] transition-colors">
+              <input id="emb-file-input" type="file" accept="image/*" class="hidden" onchange="handleEmbFileUpload(event)" />
+              <div id="emb-upload-prompt" class="space-y-2">
+                <div class="text-sm font-semibold text-white">Drop your logo or patch artwork here, or browse image</div>
+                <div class="text-xs text-gray-400">Analyzes coverage &amp; thread trims</div>
+              </div>
+              <div id="emb-preview-wrap" class="hidden flex-col sm:flex-row items-center gap-4 text-left">
+                <img id="emb-preview-img" src="" alt="Artwork preview" class="w-20 h-20 object-contain rounded-lg bg-gray-900 border border-gray-700 p-1" />
+                <div class="flex-1 min-w-0">
+                  <div id="emb-file-name" class="text-sm font-bold text-white truncate">logo.png</div>
+                  <div id="emb-stats-line" class="text-xs text-gray-400 mt-1">Coverage: --%</div>
+                </div>
+                <button type="button" onclick="clearEmbArtwork(event)" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-red-500/20 hover:text-red-300 text-gray-300 border border-gray-700">Remove</button>
+              </div>
+            </label>
+          </div>
+
+          <div id="emb-lettering-card" class="hidden bg-[#111827] border border-amber-500/40 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">Lettering Text &amp; Hatch 3 Digitizing Font Tab</h3>
+              <span class="text-[11px] font-semibold text-amber-400">$10 / side</span>
+            </div>
+            <div>
+              <label for="emb-letter-primary" class="block text-xs font-semibold text-gray-300 mb-1">Lettering Text</label>
+              <input id="emb-letter-primary" type="text" maxlength="32" placeholder="e.g. PETROLIA / #12" oninput="recalcEmb()" class="w-full px-3 py-2 rounded-lg border text-sm" />
+            </div>
+            <div class="space-y-2.5 pt-2 border-t border-gray-800">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Hatch 3 Font Tab</span>
+              <div id="hatch-font-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            </div>
+            <div class="bg-[#0b0f19] border border-gray-800 rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between text-[11px] text-gray-400">
+                <span>Live Hatch 3 Stitch Preview</span>
+                <span id="hatch-preview-meta" class="text-amber-400 font-semibold">Block 2</span>
+              </div>
+              <div class="text-center py-2">
+                <div id="preview-left-text" class="text-xl text-white hatch-preview-block">SAMPLE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#111827] border border-gray-800 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Customer / Order Name</label>
+              <input id="emb-customer" type="text" placeholder="e.g. Petrolia Fire Dept / Local Team" class="w-full px-3 py-2 rounded-lg border text-sm" />
+            </div>
+            <div class="sm:col-span-2 pt-1 border-t border-gray-800/80 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="block text-xs font-semibold text-gray-300">Logo Placement Option</label>
+                <span class="text-[11px] text-amber-400">Front, Back, or Both</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" id="emb-loc-front" onclick="setEmbLocation('front')" class="p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all"><div class="text-xs font-bold text-white">Front Logo Only</div><div class="text-[11px] text-gray-400">Left or Center Chest</div></button>
+                <button type="button" id="emb-loc-back" onclick="setEmbLocation('back')" class="p-2.5 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 text-left transition-all"><div class="text-xs font-bold text-white">Back Logo Only</div><div class="text-[11px] text-gray-400">Full / Upper Back</div></button>
+                <button type="button" id="emb-loc-both" onclick="setEmbLocation('both')" class="p-2.5 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 text-left transition-all"><div class="text-xs font-bold text-white">Front + Back</div><div class="text-[11px] text-gray-400">Two-Location Run</div></button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-gray-300">Front Position</span>
+                <div class="inline-flex rounded-lg bg-gray-900 border border-gray-700 p-0.5">
+                  <button type="button" id="emb-pos-left" onclick="setEmbFrontPosition('left')" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-500 text-slate-950 transition-all">Left Chest</button>
+                  <button type="button" id="emb-pos-center" onclick="setEmbFrontPosition('center')" class="px-3 py-1.5 rounded-md text-xs font-semibold text-gray-300 hover:text-white transition-all">Center Chest</button>
+                </div>
+              </div>
+              <div id="emb-hat-zones" class="hidden flex flex-wrap gap-2 pt-1">
+                <button type="button" data-hat-zone="front" onclick="setEmbHatZone('front', this)" class="emb-hat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-500 bg-amber-500/15 text-amber-300">Full Front</button>
+                <button type="button" data-hat-zone="side-front" onclick="setEmbHatZone('side-front', this)" class="emb-hat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 bg-gray-900 text-gray-300">Side Front</button>
+                <button type="button" data-hat-zone="side-lettering" onclick="setEmbHatZone('side-lettering', this)" class="emb-hat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 bg-gray-900 text-gray-300">Side Lettering</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Quantity (Pieces)</label>
+              <input id="emb-qty" type="number" min="1" value="12" oninput="recalcEmb()" class="w-full px-3 py-2 rounded-lg border text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">New Images to Digitize</label>
+              <input id="emb-digitize" type="number" min="0" value="1" oninput="recalcEmb()" class="w-full px-3 py-2 rounded-lg border text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-[#111827] border border-amber-500/40 rounded-2xl p-6 lg:sticky lg:top-24 space-y-5 shadow-2xl">
+            <h3 class="text-lg font-bold text-white border-b border-gray-800 pb-3">Your Embroidery Quote</h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between"><span class="text-gray-400">Selected Item:</span><span id="out-emb-item" class="font-semibold text-white">Hoodies</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">Placement:</span><span id="out-emb-placement" class="font-semibold text-amber-400">Front Logo Only (Left Chest)</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">Hatch 3 Fonts:</span><span id="out-emb-fonts" class="font-semibold text-gray-200">N/A</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">Quantity:</span><span id="out-emb-qty" class="font-semibold text-white">12 pcs</span></div>
+            </div>
+            <div class="bg-[#0b0f19] border border-gray-800 rounded-xl p-5 flex items-center justify-between">
+              <span class="text-sm font-semibold text-gray-300">Estimated Total</span>
+              <span id="out-emb-total" class="text-3xl font-extrabold text-amber-400 font-mono">TBD</span>
+            </div>
+            <p id="emb-quote-gate-msg" class="text-xs text-amber-400/90 text-center">Upload artwork or enter lettering to calculate your quote.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="emb-add-cart-btn" onclick="addEmbToCart()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm">Add to Quote Cart</button>
+              <button type="button" id="emb-email-btn" onclick="emailEmbQuote()" class="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-semibold text-sm border border-gray-700">Email Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. $5 DTF TRANSFERS TAB -->
+    <section id="tab-dtf" class="tab-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-800 pb-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Artwork Upload &bull; Self-Layout or Shop-Handled Gang Sheet &amp; Pressing</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">$5.00 DTF Transfers &amp; Shop-Finished Apparel Estimator</h2>
+          <p class="text-sm text-gray-400 mt-1 max-w-3xl">DIY gang sheets support background removal and per-image sizing/counts. Shop-Handled pressing includes placement tabs for every item.</p>
+        </div>
+        <div class="shrink-0 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 text-sm font-bold">
+          Starting Rate: $5.00 / 12&Prime;&times;12&Prime; Film
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-[#111827] border border-gray-800 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-bold text-white">1. Upload DTF Artwork Files</h3>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="loadSampleDtfArtwork()" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40">Load Sample Artwork</button>
+                <span id="dtf-count-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gray-800 text-amber-400">0 Images</span>
+              </div>
+            </div>
+            <label class="block border-2 border-dashed border-gray-700 hover:border-amber-500/60 rounded-xl p-5 text-center cursor-pointer bg-[#0b0f19] transition-colors">
+              <input id="dtf-file-input" type="file" accept="image/*" multiple class="hidden" onchange="handleDtfUpload(event)" />
+              <div class="text-sm font-semibold text-white">Drop artwork or logos here, or browse files</div>
+              <div class="text-xs text-gray-400 mt-1">DIY Gang Sheet automatically removes outer background on upload (toggleable per image).</div>
+            </label>
+            <div id="dtf-image-panels" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-[#111827] border border-gray-800 rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-bold text-white">2. Layout &amp; Fulfillment Method</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="dtf-mode-diy" onclick="setDtfMode('diy')" class="text-left p-4 rounded-xl border-2 border-amber-500 bg-amber-500/10 transition-all">
+                <div class="font-bold text-sm text-white">DIY Gang Sheet (Film Only)</div>
+                <div class="text-xs text-gray-400 mt-1">Self-Layout &bull; Auto BG removal &amp; custom image sizes/counts</div>
+              </button>
+              <button type="button" id="dtf-mode-shop" onclick="setDtfMode('shop')" class="text-left p-4 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/50 transition-all">
+                <div class="font-bold text-sm text-white">Shop-Handled Layout &amp; Pressing</div>
+                <div class="text-xs text-gray-400 mt-1">Full Service &bull; Placement tabs + pressing</div>
+              </button>
+            </div>
+
+            <div id="dtf-shop-options" class="hidden space-y-4 pt-2 border-t border-gray-800">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">Apparel Item</label>
+                  <select id="dtf-blank" onchange="handleDtfShopItemChange()" class="w-full px-3 py-2 rounded-lg border text-sm">
+                    <option value="Tees">Tees</option>
+                    <option value="Hoodies" selected>Hoodies</option>
+                    <option value="Crewnecks">Crewnecks</option>
+                    <option value="Polos">Polos</option>
+                    <option value="Jackets">Jackets</option>
+                    <option value="Shorts">Shorts</option>
+                    <option value="Backpacks">Backpacks</option>
+                    <option value="Hats">Hats</option>
+                    <option value="Customer Blank">Customer Blank</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">Garment Quantity *</label>
+                  <input id="dtf-qty" type="number" min="1" placeholder="Enter qty" oninput="syncDtfQtyAndImages()" class="w-full px-3 py-2 rounded-lg border text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">Pressed Images / Garment</label>
+                  <input id="dtf-imgs-per" type="number" min="1" readonly placeholder="Enter count" class="w-full px-3 py-2 rounded-lg border text-sm bg-gray-900/80 text-amber-300 cursor-not-allowed" />
+                </div>
+              </div>
+
+              <div class="bg-[#0b0f19] border border-amber-500/30 rounded-xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Placement Tabs (<span id="dtf-placement-item-lbl">Hoodies</span>)</span>
+                  <span id="dtf-placement-summary-pill" class="text-xs font-semibold text-gray-300">Front Logo Only (Left Chest)</span>
+                </div>
+
+                <div id="dtf-place-apparel" class="space-y-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button type="button" data-dtf-loc="front" onclick="setDtfShopLocation('front')" class="dtf-loc-btn p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left">
+                      <div class="text-xs font-bold text-white">Front Logo Only</div>
+                      <div class="text-[11px] text-gray-400">Left or Center Chest</div>
+                    </button>
+                    <button type="button" data-dtf-loc="back" onclick="setDtfShopLocation('back')" class="dtf-loc-btn p-2.5 rounded-xl border border-gray-700 bg-[#111827] text-left">
+                      <div class="text-xs font-bold text-white">Back Logo Only</div>
+                      <div class="text-[11px] text-gray-400">Full / Upper Back</div>
+                    </button>
+                    <button type="button" data-dtf-loc="both" onclick="setDtfShopLocation('both')" class="dtf-loc-btn p-2.5 rounded-xl border border-gray-700 bg-[#111827] text-left">
+                      <div class="text-xs font-bold text-white">Front + Back</div>
+                      <div class="text-[11px] text-gray-400">Two-Location Press</div>
+                    </button>
+                  </div>
+                  <div id="dtf-front-pos-row" class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-gray-300">Front Position</span>
+                    <div class="inline-flex rounded-lg bg-gray-900 border border-gray-700 p-0.5">
+                      <button type="button" id="dtf-pos-left" onclick="setDtfShopFrontPos('left')" class="px-3 py-1 rounded-md text-xs font-semibold bg-amber-500 text-slate-950">Left Chest</button>
+                      <button type="button" id="dtf-pos-center" onclick="setDtfShopFrontPos('center')" class="px-3 py-1 rounded-md text-xs font-semibold text-gray-300 hover:text-white">Center Chest</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="dtf-place-hat" class="hidden space-y-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button type="button" data-dtf-hat="front" onclick="setDtfShopHatZone('front')" class="dtf-hat-btn p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left">
+                      <div class="text-xs font-bold text-white">Full Front</div>
+                      <div class="text-[11px] text-gray-400">Up to 5.0&Prime;&times;2.2&Prime;</div>
+                    </button>
+                    <button type="button" data-dtf-hat="side-front" onclick="setDtfShopHatZone('side-front')" class="dtf-hat-btn p-2.5 rounded-xl border border-gray-700 bg-[#111827] text-left">
+                      <div class="text-xs font-bold text-white">Left / Right Side Front</div>
+                      <div class="text-[11px] text-gray-400">Max 3.5&Prime;&times;2.2&Prime;</div>
+                    </button>
+                    <button type="button" data-dtf-hat="side-lettering" onclick="setDtfShopHatZone('side-lettering')" class="dtf-hat-btn p-2.5 rounded-xl border border-gray-700 bg-[#111827] text-left">
+                      <div class="text-xs font-bold text-white">Side Lettering</div>
+                      <div class="text-[11px] text-gray-400">Left / Right Panel</div>
+                    </button>
+                  </div>
+                  <div id="dtf-hat-side-row" class="hidden flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-gray-300">Side Selection</span>
+                    <div class="inline-flex gap-1.5">
+                      <button type="button" id="dtf-hat-left" onclick="toggleDtfShopHatSide('left')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-800 text-gray-300 border border-gray-700">Left Side</button>
+                      <button type="button" id="dtf-hat-right" onclick="toggleDtfShopHatSide('right')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-800 text-gray-300 border border-gray-700">Right Side</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="dtf-place-gear" class="hidden space-y-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button type="button" data-dtf-gear="front" onclick="setDtfShopGearZone('front')" class="dtf-gear-btn p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left">
+                      <div class="text-xs font-bold text-white">Front Panel</div>
+                      <div class="text-[11px] text-gray-400">Primary Logo</div>
+                    </button>
+                    <button type="button" data-dtf-gear="back" onclick="setDtfShopGearZone('back')" class="dtf-gear-btn p-2.5 rounded-xl border border-gray-700 bg-[#111827] text-left">
+                      <div class="text-xs font-bold text-white">Back Panel</div>
+                      <div class="text-[11px] text-gray-400">Rear Placement</div>
+                    </button>
+                    <button type="button" data-dtf-gear="side" onclick="setDtfShopGearZone('side')" class="dtf-gear-btn p-2.5 rounded-xl border border-gray-700 bg-[#111827] text-left">
+                      <div class="text-xs font-bold text-white">Side / Pocket</div>
+                      <div class="text-[11px] text-gray-400">Secondary Zone</div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-[#111827] border border-amber-500/40 rounded-2xl p-6 lg:sticky lg:top-24 space-y-5 shadow-2xl">
+            <div class="flex items-start justify-between border-b border-gray-800 pb-4">
+              <div>
+                <h3 class="text-lg font-bold text-white">Live Gang Sheet &amp; Quote</h3>
+                <div class="text-xs text-gray-400 mt-0.5">12&Prime; &times; 12&Prime; Auto-Nested Sheets</div>
+              </div>
+              <span id="dtf-sheet-lbl" class="text-xs font-mono text-amber-400">TBD</span>
+            </div>
+
+            <div class="bg-[#0b0f19] border border-gray-700 rounded-xl p-3">
+              <div class="flex justify-between text-[11px] text-gray-400 mb-2">
+                <span id="dtf-sheet-count-lbl">12&Prime;&times;12&Prime; Stack Preview (0 Sheets)</span>
+                <span id="dtf-coverage-lbl">Coverage: 0.0%</span>
+              </div>
+              <div id="dtf-canvas-box" class="w-full min-h-[160px] max-h-[340px] overflow-y-auto rounded-lg bg-gray-900/80 border border-dashed border-gray-700 p-2 space-y-2">
+                <div class="w-full text-center text-xs text-gray-500 py-12">Upload artwork to preview 12&Prime;&times;12&Prime; sheet nesting</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-gray-400">Total Design Area:</span><span id="dtf-area-out" class="font-mono text-gray-200">0.0 sq in</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">Layout &amp; Fulfillment:</span><span id="dtf-mode-out" class="font-semibold text-white">DIY Gang Sheet (Film Only)</span></div>
+              <div id="dtf-placement-out-row" class="hidden flex justify-between"><span class="text-gray-400">Placement:</span><span id="dtf-placement-out" class="font-semibold text-amber-400">Front Logo Only (Left Chest)</span></div>
+            </div>
+
+            <div class="bg-[#0b0f19] border border-gray-800 rounded-xl p-5 flex items-center justify-between">
+              <span class="text-sm font-semibold text-gray-300">Estimated Total</span>
+              <span id="dtf-total-out" class="text-3xl font-extrabold text-amber-400 font-mono">TBD</span>
+            </div>
+            <p id="dtf-quote-gate-msg" class="text-xs text-amber-400/90 text-center">Add at least one DTF image to calculate your quote.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="dtf-add-cart-btn" onclick="addDtfToCart()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm transition-colors">Add to Quote Cart</button>
+              <button type="button" id="dtf-email-btn" onclick="emailDtfQuote()" class="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-semibold text-sm border border-gray-700 transition-colors">Email DTF Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3D PRINTING & D&D CREATOR TAB -->
+    <section id="tab-printing" class="tab-panel space-y-8">
+      <div class="border-b border-gray-800 pb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Custom Tabletop Fabrication &bull; 8K Resin Miniatures</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-display">D&amp;D Character Creator &amp; Miniature Quote Builder</h2>
+        <p class="text-sm text-gray-400 mt-1 max-w-3xl">Customize your hero&rsquo;s look, gear, scale, and finish for an instant quote. Our studio handles the behind-the-scenes modeling and resin prep.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-[#111827] border border-gray-800 rounded-2xl p-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Character Name</label><input id="dnd-name" type="text" placeholder="e.g. Kaelen Vance" oninput="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Race / Species</label><select id="dnd-race" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option>Human</option><option>Elf</option><option>Dwarf</option><option>Tiefling</option><option>Dragonborn</option><option>Orc / Half-Orc</option><option>Gnome / Halfling</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Class</label><select id="dnd-class" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option>Paladin</option><option>Fighter</option><option>Wizard</option><option>Rogue</option><option>Cleric</option><option>Ranger</option><option>Barbarian</option><option>Warlock</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Gender / Build</label><select id="dnd-build" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option>Heroic Athletic</option><option>Lean / Agile</option><option>Muscular / Heavy</option><option>Hooded / Cloaked</option><option>Elderly / Scholarly</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Armor / Outfit</label><select id="dnd-armor" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option>Plate Armor</option><option>Leather Studded Armor</option><option>Wizard Robes</option><option>Cleric Vestments</option><option>Ranger Cloak &amp; Tunic</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Headgear / Hair</label><select id="dnd-head" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option>Open Helm / Visor Up</option><option>Flowing Hair &amp; Circlet</option><option>Pointed Wizard Hat</option><option>Hood &amp; Mask</option><option>Braided Beard &amp; Horns</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Main Weapon / Focus</label><select id="dnd-weapon" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option>Longsword &amp; Kite Shield</option><option>Greataxe</option><option>Arcane Staff &amp; Spellbook</option><option>Dual Daggers</option><option>Longbow &amp; Quiver</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Pose / Action</label><select id="dnd-pose" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option>Heroic Ready Stance</option><option>Casting Spell Mid-Air</option><option>Combat Slash / Cleave</option><option>Stealth Crouch</option><option>T-Pose / A-Pose (Clean 3D Mesh)</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Base Style</label><select id="dnd-base" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option value="No Base">No Base (Mini Only)</option><option value="Cobblestone Round Base">Cobblestone Round Base</option><option value="Dungeon Tile Base">Dungeon Tile Base</option><option value="Forest Moss Base">Forest Moss Base</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Color Palette</label><input id="dnd-colors" type="text" placeholder="e.g. Royal blue, silver trim, crimson cape" oninput="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Scale</label><select id="dnd-scale" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option value="12">32mm ($12)</option><option value="16">40mm ($16)</option><option value="22">54mm ($22)</option><option value="30">75mm ($30)</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Finish</label><select id="dnd-finish" onchange="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"><option value="0">Raw 8K Resin (+$0)</option><option value="4">Primed (+$4)</option><option value="18">Tabletop Painted (+$18)</option></select></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Quantity (4+ = 15% OFF)</label><input id="dnd-qty" type="number" min="1" value="1" oninput="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm" /></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-semibold text-gray-300 mb-1">Custom Details / Scars / Accessories</label><textarea id="dnd-notes" rows="2" placeholder="e.g. Glowing runic scar over left eye, wolf companion, lantern on belt..." oninput="recalcDnd()" class="w-full px-3 py-2 rounded-lg border text-sm"></textarea></div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[#111827] border border-amber-500/40 rounded-2xl p-6 space-y-4">
+            <h3 id="out-dnd-name" class="text-xl font-extrabold text-white font-display">Unnamed Adventurer</h3>
+            <div id="out-dnd-sub" class="text-xs text-gray-400">Human &bull; Paladin &bull; No Base</div>
+            <div class="flex justify-between text-sm"><span class="text-gray-400">Discount:</span><span id="out-dnd-disc" class="text-emerald-400 font-mono">4+ minis required</span></div>
+            <div class="bg-[#0b0f19] border border-gray-800 rounded-xl p-4 flex justify-between items-center"><span class="text-sm text-gray-300">Estimated Total</span><span id="out-dnd-total" class="text-2xl font-extrabold text-amber-400 font-mono">$12.00</span></div>
+            <div class="bg-[#0b0f19] border border-gray-800 rounded-xl p-3.5 text-xs text-gray-400 leading-relaxed">
+              Your character selections, scale, finish, and notes are packaged automatically in your quote request so our studio can prepare and 8K resin print your custom miniature.
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="addDndToCart()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm">Add to Quote Cart</button>
+              <button type="button" onclick="emailDndPipeline()" class="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-semibold text-sm border border-gray-700">Send Quote Request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT & CONTACT TAB -->
+    <section id="tab-about" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 space-y-3">
+          <h2 class="text-2xl font-extrabold text-white">About Atch&amp;Son Embroidery &amp; 3D Studio</h2>
+          <p class="text-sm text-gray-400">Family-run custom embroidery, silk screening (up to 4 colours), $5 DTF gang sheets, and 3D printing in Petrolia, ON.</p>
+          <div class="text-sm text-gray-300 space-y-1">
+            <div><strong class="text-amber-400">Address:</strong> 422 First Ave, Petrolia, ON N0N 1R0</div>
+            <div><strong class="text-amber-400">Phone:</strong> (226) 402-1719</div>
+            <div><strong class="text-amber-400">Email:</strong> nathan@atchsonembroiderysilkscreening.com</div>
+            <div><strong class="text-amber-400">Service Area:</strong> Petrolia, Sarnia, London, Chatham &amp; across Canada</div>
+            <div><strong class="text-amber-400">Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=100091320895124" target="_blank" rel="noopener" class="underline hover:text-amber-400">Atch&amp;Son Facebook Page</a></div>
+          </div>
+        </div>
+        <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 space-y-2 text-sm text-gray-300">
+          <h3 class="text-xl font-bold text-white mb-2">Hours</h3>
+          <div class="flex justify-between"><span>Mon &ndash; Fri</span><span>4:30 PM &ndash; 9:00 PM</span></div>
+          <div class="flex justify-between"><span>Saturday</span><span>9:30 AM &ndash; 4:00 PM</span></div>
+          <div class="flex justify-between"><span>Sunday</span><span>8:30 AM &ndash; 4:00 PM</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Config Modal -->
+  <div id="config-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-gray-700 rounded-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+        <h3 class="text-lg font-bold text-white">Pricing &amp; Copy Settings</h3>
+        <button type="button" onclick="closeConfigModal()" class="text-gray-400 hover:text-white">&#10005;</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div><label class="block text-xs text-gray-400 mb-1">Hero Headline</label><input id="cfg-headline" type="text" class="w-full px-3 py-2 rounded-lg border" /></div>
+        <div><label class="block text-xs text-gray-400 mb-1">Hero Subheadline</label><textarea id="cfg-subheadline" rows="2" class="w-full px-3 py-2 rounded-lg border"></textarea></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeConfigModal()" class="px-4 py-2 rounded-xl bg-gray-800 text-gray-200 text-sm">Cancel</button>
+        <button type="button" onclick="applyConfigModal()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Cart Drawer -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#111827] border-l border-gray-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-5 border-b border-gray-800 flex items-center justify-between">
+      <h3 class="text-lg font-bold text-white">Your Quote Request</h3>
+      <button type="button" onclick="toggleCart(false)" class="p-2 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white">&#10005;</button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-gray-800 space-y-3 bg-[#0b0f19]">
+      <div class="flex justify-between items-center">
+        <span class="text-sm font-semibold text-gray-300">Combined Estimate:</span>
+        <span id="cart-total" class="text-2xl font-extrabold text-amber-400 font-mono">$0.00</span>
+      </div>
+      <button type="button" onclick="sendCartEmail()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm">Send Full Quote via Email</button>
+    </div>
+  </aside>
+
+  <script>
+    // Internal apparel costs kept off customer-facing labels
+    const DTF_INTERNAL_BLANK_COSTS = {
+      'Tees': 8.50,
+      'Hoodies': 16.97,
+      'Crewnecks': 15.50,
+      'Polos': 13.50,
+      'Jackets': 28.00,
+      'Shorts': 11.50,
+      'Backpacks': 24.00,
+      'Hats': 9.50,
+      'Customer Blank': 0.00
+    };
+
+    const HATCH_FONTS = [
+      { id: 'block_2', name: 'Block 2', cls: 'hatch-preview-block' },
+      { id: 'heavy_block', name: 'Heavy Block', cls: 'hatch-preview-heavy' },
+      { id: 'collegiate', name: 'Collegiate', cls: 'hatch-preview-collegiate' },
+      { id: 'script_1', name: 'Script 1', cls: 'hatch-preview-script' },
+      { id: 'brush_script', name: 'Brush Script', cls: 'hatch-preview-brush' },
+      { id: 'roman_serif', name: 'Roman Serif', cls: 'hatch-preview-serif' },
+      { id: 'old_english', name: 'Old English', cls: 'hatch-preview-oldenglish' },
+      { id: 'euro_stencil', name: 'Euro Stencil', cls: 'hatch-preview-stencil' }
+    ];
+
+    let editMode = false;
+    let embSelectedBlank = { name: 'Hoodies', cost: 16.97, hoops: 1 };
+    let embArtworkCoverage = null;
+    let embDecorationMode = 'artwork';
+    let embLocationMode = 'front';
+    let embFrontPosition = 'left';
+    let embHatZone = 'front';
+    let embFontTarget = 'primary';
+    let embFonts = { primary: 'block_2', right: 'block_2' };
+
+    let dtfMode = 'diy';
+    let dtfPrints = [];
+    let dtfShopLoc = 'front';
+    let dtfShopFrontPos = 'left';
+    let dtfShopHatZone = 'front';
+    let dtfShopHatSides = { left: false, right: false };
+    let dtfShopGearZone = 'front';
+    let cart = [];
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabId)?.classList.add('active');
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'nav-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow'
+          : 'nav-pill px-4 py-1.5 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all';
+      });
+      document.querySelectorAll('.nav-pill-m').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950'
+          : 'nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 border border-gray-800 text-gray-300';
+      });
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      document.body.classList.toggle('edit-mode', editMode);
+      document.querySelectorAll('[data-editable="true"]').forEach(el => el.setAttribute('contenteditable', editMode ? 'true' : 'false'));
+      document.getElementById('toggle-edit-btn').textContent = `Edit Text: ${editMode ? 'ON' : 'OFF'}`;
+      document.getElementById('edit-status-text').textContent = editMode
+        ? 'Editing ON — click any highlighted text to edit.'
+        : 'Click "Edit Text" to modify headings & copy inline.';
+    }
+
+    function openConfigModal() {
+      document.getElementById('cfg-headline').value = document.getElementById('hero-headline').textContent.trim();
+      document.getElementById('cfg-subheadline').value = document.getElementById('hero-subheadline').textContent.trim();
+      document.getElementById('config-modal').classList.remove('hidden');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('config-modal').classList.add('hidden');
+    }
+
+    function applyConfigModal() {
+      document.getElementById('hero-headline').textContent = document.getElementById('cfg-headline').value.trim();
+      document.getElementById('hero-subheadline').textContent = document.getElementById('cfg-subheadline').value.trim();
+      closeConfigModal();
+      showToast('Updated preview copy!');
+    }
+
+    function downloadUpdatedHtml() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelector('body')?.classList.remove('edit-mode');
+        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'atchson-embroidery-preview.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded updated HTML!');
+      } catch (err) {
+        showToast('Could not export HTML in this browser.');
+      }
+    }
+
+    // Embroidery logic
+    function renderHatchFonts() {
+      const grid = document.getElementById('hatch-font-grid');
+      if (!grid) return;
+      grid.innerHTML = HATCH_FONTS.map(f =>
+        `<button type="button" onclick="embFonts['${embFontTarget}']='${f.id}';renderHatchFonts();recalcEmb();" class="px-3 py-2 rounded-xl text-left border ${f.id === embFonts[embFontTarget] ? 'bg-amber-500/15 border-amber-500 text-white' : 'bg-[#0b0f19] border-gray-800 text-gray-300'}"><div class="text-xs ${f.cls}">${escapeHtml(f.name)}</div></button>`
+      ).join('');
+    }
+
+    function selectEmbBlank(name, cost, hoops, el) {
+      embSelectedBlank = { name, cost, hoops };
+      document.querySelectorAll('.emb-blank-btn').forEach(b => b.className = b.className.replace('border-2 border-amber-500 bg-amber-500/10', 'border border-gray-700 bg-[#0b0f19]'));
+      el.className = el.className.replace('border border-gray-700 bg-[#0b0f19]', 'border-2 border-amber-500 bg-amber-500/10');
+      document.getElementById('emb-hat-zones')?.classList.toggle('hidden', name !== 'Hats');
+      recalcEmb();
+    }
+
+    function setEmbDecorationMode(m) {
+      embDecorationMode = m;
+      const artBtn = document.getElementById('emb-mode-artwork');
+      const letBtn = document.getElementById('emb-mode-lettering');
+      const active = 'p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all';
+      const idle = 'p-3 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 text-left transition-all';
+      artBtn.className = m === 'artwork' ? active : idle;
+      letBtn.className = m === 'lettering' ? active : idle;
+      document.getElementById('emb-artwork-card').classList.toggle('hidden', m !== 'artwork');
+      document.getElementById('emb-lettering-card').classList.toggle('hidden', m !== 'lettering');
+      recalcEmb();
+    }
+
+    function setEmbLocation(m) {
+      embLocationMode = m;
+      ['front', 'back', 'both'].forEach(k => {
+        const el = document.getElementById('emb-loc-' + k);
+        el.className = k === m
+          ? 'p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all'
+          : 'p-2.5 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/60 text-left transition-all';
+      });
+      recalcEmb();
+    }
+
+    function setEmbFrontPosition(p) {
+      embFrontPosition = p;
+      document.getElementById('emb-pos-left').className = p === 'left' ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-500 text-slate-950 transition-all' : 'px-3 py-1.5 rounded-md text-xs font-semibold text-gray-300 hover:text-white transition-all';
+      document.getElementById('emb-pos-center').className = p === 'center' ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-500 text-slate-950 transition-all' : 'px-3 py-1.5 rounded-md text-xs font-semibold text-gray-300 hover:text-white transition-all';
+      recalcEmb();
+    }
+
+    function setEmbHatZone(zone, el) {
+      embHatZone = zone;
+      document.querySelectorAll('.emb-hat-btn').forEach(b => b.className = 'emb-hat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 bg-gray-900 text-gray-300');
+      if (el) el.className = 'emb-hat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-500 bg-amber-500/15 text-amber-300';
+      recalcEmb();
+    }
+
+    function handleEmbFileUpload(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          embArtworkCoverage = 0.45;
+          document.getElementById('emb-upload-prompt').classList.add('hidden');
+          const w = document.getElementById('emb-preview-wrap');
+          w.classList.remove('hidden');
+          w.classList.add('flex');
+          document.getElementById('emb-preview-img').src = ev.target.result;
+          document.getElementById('emb-file-name').textContent = f.name;
+          document.getElementById('emb-stats-line').textContent = 'Coverage: 45.0%';
+          recalcEmb();
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function clearEmbArtwork(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      embArtworkCoverage = null;
+      document.getElementById('emb-preview-wrap').classList.add('hidden');
+      document.getElementById('emb-upload-prompt').classList.remove('hidden');
+      recalcEmb();
+    }
+
+    function recalcEmb() {
+      renderHatchFonts();
+      const qty = Math.max(1, parseInt(document.getElementById('emb-qty').value, 10) || 1);
+      const primaryText = (document.getElementById('emb-letter-primary')?.value || '').trim();
+      const ready = embDecorationMode === 'lettering' ? Boolean(primaryText) : embArtworkCoverage !== null;
+      const locMult = embLocationMode === 'both' ? 1.5 : 1;
+      const total = embDecorationMode === 'lettering'
+        ? (10 * qty * locMult)
+        : ((embSelectedBlank.cost * 1.45 + 6 * locMult) * qty);
+      const fontMeta = HATCH_FONTS.find(f => f.id === embFonts.primary) || HATCH_FONTS[0];
+      document.getElementById('out-emb-item').textContent = embSelectedBlank.name;
+      const placementText = embSelectedBlank.name === 'Hats'
+        ? `Hat (${embHatZone})`
+        : embLocationMode === 'both'
+          ? 'Front + Back'
+          : embLocationMode === 'back'
+            ? 'Back Logo Only'
+            : `Front Logo Only (${embFrontPosition === 'center' ? 'Center Chest' : 'Left Chest'})`;
+      document.getElementById('out-emb-placement').textContent = placementText;
+      document.getElementById('out-emb-fonts').textContent = embDecorationMode === 'lettering' ? fontMeta.name : 'N/A';
+      document.getElementById('out-emb-qty').textContent = `${qty} pcs`;
+      document.getElementById('out-emb-total').textContent = ready ? `$${total.toFixed(2)}` : 'TBD';
+      document.getElementById('emb-quote-gate-msg').classList.toggle('hidden', ready);
+      const prevLeft = document.getElementById('preview-left-text');
+      if (prevLeft) {
+        prevLeft.textContent = primaryText || 'SAMPLE';
+        prevLeft.className = `text-xl text-white ${fontMeta.cls}`;
+      }
+      document.getElementById('hatch-preview-meta').textContent = fontMeta.name;
+      return { ready, total, qty, placementText };
+    }
+
+    function addEmbToCart() {
+      const r = recalcEmb();
+      if (!r.ready) { showToast('Upload artwork or enter lettering first.'); return; }
+      cart.push({ title: `Embroidery: ${r.qty}× ${embSelectedBlank.name}`, details: r.placementText, price: r.total });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function emailEmbQuote() {
+      const r = recalcEmb();
+      if (!r.ready) { showToast('Upload artwork or enter lettering first.'); return; }
+      window.location.href = `mailto:nathan@atchsonembroiderysilkscreening.com?subject=Embroidery%20Quote&body=Total:%20$${r.total.toFixed(2)}`;
+    }
+
+    // DTF background removal + gang sheet nesting
+    function removeOuterBackground(img, callback) {
+      try {
+        const c = document.createElement('canvas');
+        const maxDim = 600;
+        const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+        c.width = Math.max(1, Math.round((img.width || 300) * scale));
+        c.height = Math.max(1, Math.round((img.height || 300) * scale));
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        const data = ctx.getImageData(0, 0, c.width, c.height);
+        const px = data.data;
+        const w = c.width, h = c.height;
+        const bg = [px[0], px[1], px[2]];
+        const tol = 36;
+        const visited = new Uint8Array(w * h);
+        const queue = [];
+        const match = i => Math.abs(px[i] - bg[0]) <= tol && Math.abs(px[i + 1] - bg[1]) <= tol && Math.abs(px[i + 2] - bg[2]) <= tol;
+        for (let x = 0; x < w; x++) {
+          if (match(x * 4)) queue.push(x);
+          const bi = (h - 1) * w + x;
+          if (match(bi * 4)) queue.push(bi);
+        }
+        for (let y = 0; y < h; y++) {
+          const li = y * w;
+          if (match(li * 4)) queue.push(li);
+          const ri = y * w + (w - 1);
+          if (match(ri * 4)) queue.push(ri);
+        }
+        while (queue.length) {
+          const idx = queue.pop();
+          if (visited[idx]) continue;
+          visited[idx] = 1;
+          const p = idx * 4;
+          if (!match(p)) continue;
+          px[p + 3] = 0;
+          const x = idx % w, y = (idx - x) / w;
+          if (x > 0) queue.push(idx - 1);
+          if (x < w - 1) queue.push(idx + 1);
+          if (y > 0) queue.push(idx - w);
+          if (y < h - 1) queue.push(idx + w);
+        }
+        ctx.putImageData(data, 0, 0);
+        callback(c.toDataURL('image/png'));
+      } catch (err) {
+        callback(null);
+      }
+    }
+
+    function setDtfMode(mode) {
+      dtfMode = mode;
+      const diy = document.getElementById('dtf-mode-diy');
+      const shop = document.getElementById('dtf-mode-shop');
+      const activeCls = 'text-left p-4 rounded-xl border-2 border-amber-500 bg-amber-500/10 transition-all';
+      const idleCls = 'text-left p-4 rounded-xl border border-gray-700 bg-[#0b0f19] hover:border-amber-500/50 transition-all';
+      diy.className = mode === 'diy' ? activeCls : idleCls;
+      shop.className = mode === 'shop' ? activeCls : idleCls;
+      document.getElementById('dtf-shop-options').classList.toggle('hidden', mode !== 'shop');
+      document.getElementById('dtf-placement-out-row').classList.toggle('hidden', mode !== 'shop');
+      if (mode === 'shop') {
+        syncDtfQtyAndImages();
+        syncDtfShopPlacementTabs();
+      }
+      renderDtfImagePanels();
+      recalcDtf();
+    }
+
+    function syncDtfQtyAndImages() {
+      const q = document.getElementById('dtf-qty');
+      const im = document.getElementById('dtf-imgs-per');
+      if (q && im) {
+        im.value = q.value;
+        im.readOnly = true;
+      }
+      recalcDtf();
+    }
+
+    function getDtfShopItemName() {
+      return document.getElementById('dtf-blank')?.value || 'Hoodies';
+    }
+
+    function loadSampleDtfArtwork() {
+      const svg = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240"><rect width="320" height="240" fill="#ffffff"/><circle cx="160" cy="120" r="86" fill="#0d1b2a" stroke="#f59e0b" stroke-width="8"/><text x="160" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#f59e0b">A&amp;S</text></svg>');
+      const dataUrl = `data:image/svg+xml;charset=utf-8,${svg}`;
+      const img = new Image();
+      img.onload = () => {
+        const id = `dtf_sample_${Date.now()}`;
+        const entry = {
+          id,
+          label: 'Sample_Crest',
+          origSrc: dataUrl,
+          bgRemovedSrc: null,
+          removeBg: dtfMode === 'diy',
+          ratio: 320 / 240,
+          w: 4.0,
+          h: 3.0,
+          lockRatio: true,
+          qty: 1
+        };
+        dtfPrints.push(entry);
+        removeOuterBackground(img, cleanUrl => {
+          const target = dtfPrints.find(p => p.id === id);
+          if (target && cleanUrl) target.bgRemovedSrc = cleanUrl;
+          renderDtfImagePanels();
+          renderDtfPrints();
+          recalcDtf();
+        });
+        renderDtfImagePanels();
+        renderDtfPrints();
+        recalcDtf();
+        showToast('Loaded sample DTF artwork.');
+      };
+      img.src = dataUrl;
+    }
+
+    function handleDtfShopItemChange() {
+      syncDtfShopPlacementTabs();
+      recalcDtf();
+    }
+
+    function syncDtfShopPlacementTabs() {
+      const item = getDtfShopItemName();
+      document.getElementById('dtf-placement-item-lbl').textContent = item;
+      const isHat = item === 'Hats';
+      const isGear = item === 'Backpacks' || item === 'Shorts';
+      document.getElementById('dtf-place-apparel').classList.toggle('hidden', isHat || isGear);
+      document.getElementById('dtf-place-hat').classList.toggle('hidden', !isHat);
+      document.getElementById('dtf-place-gear').classList.toggle('hidden', !isGear);
+      updateDtfPlacementSummary();
+    }
+
+    function setDtfShopLocation(loc) {
+      dtfShopLoc = loc;
+      document.querySelectorAll('.dtf-loc-btn').forEach(b => {
+        const active = b.dataset.dtfLoc === loc;
+        b.className = `dtf-loc-btn p-2.5 rounded-xl border text-left ${active ? 'border-2 border-amber-500 bg-amber-500/10' : 'border-gray-700 bg-[#111827]'}`;
+      });
+      document.getElementById('dtf-front-pos-row').classList.toggle('hidden', loc === 'back');
+      updateDtfPlacementSummary();
+      recalcDtf();
+    }
+
+    function setDtfShopFrontPos(pos) {
+      dtfShopFrontPos = pos;
+      document.getElementById('dtf-pos-left').className = pos === 'left' ? 'px-3 py-1 rounded-md text-xs font-semibold bg-amber-500 text-slate-950' : 'px-3 py-1 rounded-md text-xs font-semibold text-gray-300 hover:text-white';
+      document.getElementById('dtf-pos-center').className = pos === 'center' ? 'px-3 py-1 rounded-md text-xs font-semibold bg-amber-500 text-slate-950' : 'px-3 py-1 rounded-md text-xs font-semibold text-gray-300 hover:text-white';
+      updateDtfPlacementSummary();
+      recalcDtf();
+    }
+
+    function setDtfShopHatZone(zone) {
+      dtfShopHatZone = zone;
+      document.querySelectorAll('.dtf-hat-btn').forEach(b => {
+        const active = b.dataset.dtfHat === zone;
+        b.className = `dtf-hat-btn p-2.5 rounded-xl border text-left ${active ? 'border-2 border-amber-500 bg-amber-500/10' : 'border-gray-700 bg-[#111827]'}`;
+      });
+      document.getElementById('dtf-hat-side-row').classList.toggle('hidden', zone === 'front');
+      updateDtfPlacementSummary();
+      recalcDtf();
+    }
+
+    function toggleDtfShopHatSide(side) {
+      dtfShopHatSides[side] = !dtfShopHatSides[side];
+      document.getElementById('dtf-hat-left').className = dtfShopHatSides.left ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950' : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-800 text-gray-300 border border-gray-700';
+      document.getElementById('dtf-hat-right').className = dtfShopHatSides.right ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950' : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-800 text-gray-300 border border-gray-700';
+      updateDtfPlacementSummary();
+      recalcDtf();
+    }
+
+    function setDtfShopGearZone(zone) {
+      dtfShopGearZone = zone;
+      document.querySelectorAll('.dtf-gear-btn').forEach(b => {
+        const active = b.dataset.dtfGear === zone;
+        b.className = `dtf-gear-btn p-2.5 rounded-xl border text-left ${active ? 'border-2 border-amber-500 bg-amber-500/10' : 'border-gray-700 bg-[#111827]'}`;
+      });
+      updateDtfPlacementSummary();
+      recalcDtf();
+    }
+
+    function getDtfPlacementLabel() {
+      const item = getDtfShopItemName();
+      if (item === 'Hats') {
+        const sides = [dtfShopHatSides.left ? 'Left' : '', dtfShopHatSides.right ? 'Right' : ''].filter(Boolean).join(' + ');
+        if (dtfShopHatZone === 'front') return 'Hat Full Front';
+        if (dtfShopHatZone === 'side-front') return `Hat Side Front (${sides || 'Select Side'})`;
+        return `Hat Side Lettering (${sides || 'Select Side'})`;
+      }
+      if (item === 'Backpacks' || item === 'Shorts') {
+        if (dtfShopGearZone === 'back') return `${item} Back Panel`;
+        if (dtfShopGearZone === 'side') return `${item} Side / Pocket`;
+        return `${item} Front Panel`;
+      }
+      const frontTxt = dtfShopFrontPos === 'center' ? 'Center Chest' : 'Left Chest';
+      if (dtfShopLoc === 'back') return 'Back Logo Only';
+      if (dtfShopLoc === 'both') return `Front (${frontTxt}) + Back`;
+      return `Front Logo Only (${frontTxt})`;
+    }
+
+    function updateDtfPlacementSummary() {
+      const lbl = getDtfPlacementLabel();
+      document.getElementById('dtf-placement-summary-pill').textContent = lbl;
+      document.getElementById('dtf-placement-out').textContent = lbl;
+    }
+
+    function handleDtfUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach((file, idx) => {
+        const id = `dtf_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = (img.width && img.height) ? (img.width / img.height) : 1;
+            const entry = {
+              id,
+              label: file.name.replace(/\.[^.]+$/, '').slice(0, 18) || 'Artwork',
+              origSrc: ev.target.result,
+              bgRemovedSrc: null,
+              removeBg: dtfMode === 'diy',
+              ratio,
+              w: 4.0,
+              h: Number((4.0 / ratio).toFixed(1)),
+              lockRatio: true,
+              qty: 1
+            };
+            dtfPrints.push(entry);
+            removeOuterBackground(img, cleanUrl => {
+              const target = dtfPrints.find(p => p.id === id);
+              if (target && cleanUrl) target.bgRemovedSrc = cleanUrl;
+              renderDtfImagePanels();
+              renderDtfPrints();
+              recalcDtf();
+            });
+            renderDtfImagePanels();
+            renderDtfPrints();
+            recalcDtf();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function updateDtfPrintField(id, field, val) {
+      const p = dtfPrints.find(x => x.id === id);
+      if (!p) return;
+      if (field === 'w') {
+        p.w = parseFloat(val);
+        if (p.lockRatio && p.w > 0 && p.ratio > 0) p.h = Number((p.w / p.ratio).toFixed(1));
+      } else if (field === 'h') {
+        p.h = parseFloat(val);
+        if (p.lockRatio && p.h > 0 && p.ratio > 0) p.w = Number((p.h * p.ratio).toFixed(1));
+      } else if (field === 'qty') {
+        p.qty = parseInt(val, 10);
+      }
+      renderDtfImagePanels();
+      renderDtfPrints();
+      recalcDtf();
+    }
+
+    function toggleDtfPrintBg(id) {
+      const p = dtfPrints.find(x => x.id === id);
+      if (!p) return;
+      p.removeBg = !p.removeBg;
+      renderDtfImagePanels();
+      renderDtfPrints();
+    }
+
+    function toggleDtfPrintLock(id) {
+      const p = dtfPrints.find(x => x.id === id);
+      if (!p) return;
+      p.lockRatio = !p.lockRatio;
+      renderDtfImagePanels();
+    }
+
+    function removeDtfPrint(id) {
+      dtfPrints = dtfPrints.filter(x => x.id !== id);
+      renderDtfImagePanels();
+      renderDtfPrints();
+      recalcDtf();
+    }
+
+    function renderDtfImagePanels() {
+      const wrap = document.getElementById('dtf-image-panels');
+      const badge = document.getElementById('dtf-count-badge');
+      if (badge) badge.textContent = `${dtfPrints.length} Image${dtfPrints.length === 1 ? '' : 's'}`;
+      if (!wrap) return;
+      if (!dtfPrints.length) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = dtfPrints.map(p => {
+        const previewSrc = (dtfMode === 'diy' && p.removeBg && p.bgRemovedSrc) ? p.bgRemovedSrc : p.origSrc;
+        return `<div class="bg-[#0b0f19] border border-gray-800 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${previewSrc}" alt="${escapeHtml(p.label)}" class="w-12 h-12 object-contain rounded-lg bg-gray-900 border border-gray-700 p-1 shrink-0" />
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">${escapeHtml(p.label)}</div>
+                <div class="text-[11px] text-gray-400">${dtfMode === 'diy' ? (p.removeBg ? 'BG Removed (DIY)' : 'Original BG') : 'Shop-Handled'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${dtfMode === 'diy' ? `<button type="button" onclick="toggleDtfPrintBg('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${p.removeBg ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-gray-800 border-gray-700 text-gray-300'}">${p.removeBg ? 'BG Removed' : 'Remove BG'}</button>` : ''}
+              <button type="button" onclick="removeDtfPrint('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gray-800 hover:bg-red-500/20 hover:text-red-300 text-gray-300 border border-gray-700">Remove</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-2 items-end">
+            <div><label class="block text-[10px] text-gray-400 mb-1">Width (in)</label><input type="number" step="0.1" min="0.5" value="${Number.isFinite(p.w) ? p.w : ''}" onchange="updateDtfPrintField('${p.id}','w',this.value)" class="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono" /></div>
+            <div><label class="block text-[10px] text-gray-400 mb-1">Height (in)</label><input type="number" step="0.1" min="0.5" value="${Number.isFinite(p.h) ? p.h : ''}" onchange="updateDtfPrintField('${p.id}','h',this.value)" class="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono" /></div>
+            <div><label class="block text-[10px] text-gray-400 mb-1"># of Images</label><input type="number" min="1" value="${Number.isFinite(p.qty) ? p.qty : ''}" onchange="updateDtfPrintField('${p.id}','qty',this.value)" class="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono" /></div>
+            <button type="button" onclick="toggleDtfPrintLock('${p.id}')" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold border ${p.lockRatio ? 'border-amber-500/60 bg-amber-500/10 text-amber-300' : 'border-gray-700 bg-gray-800 text-gray-400'}">${p.lockRatio ? 'Ratio Locked' : 'Free Size'}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function getExpandedDtfPrints() {
+      const out = [];
+      dtfPrints.forEach(p => {
+        const count = Math.max(1, parseInt(p.qty, 10) || 1);
+        for (let i = 0; i < count; i++) {
+          out.push({ label: p.label, w: Math.min(12, Math.max(0.5, Number(p.w) || 3)), h: Math.min(12, Math.max(0.5, Number(p.h) || 3)) });
+        }
+      });
+      return out;
+    }
+
+    function nestDtfPrintsInto12x12Sheets(prints) {
+      const SHEET_W = 12, SHEET_H = 12, sheets = [];
+      const newSheet = () => ({ usedArea: 0, shelfY: 0, shelfH: 0, cursorX: 0, items: [] });
+      let cur = newSheet();
+      (prints || []).forEach(p => {
+        const w = Math.min(SHEET_W, Math.max(0.5, Number(p.w) || 3));
+        const h = Math.min(SHEET_H, Math.max(0.5, Number(p.h) || 3));
+        if (cur.cursorX + w > SHEET_W + 1e-6) { cur.shelfY += cur.shelfH; cur.cursorX = 0; cur.shelfH = 0; }
+        if (cur.shelfY + h > SHEET_H + 1e-6) { sheets.push(cur); cur = newSheet(); }
+        cur.items.push(p); cur.cursorX += w; cur.shelfH = Math.max(cur.shelfH, h); cur.usedArea += w * h;
+      });
+      if (cur.items.length || !sheets.length) sheets.push(cur);
+      return sheets;
+    }
+
+    function renderDtfPrints() {
+      const box = document.getElementById('dtf-canvas-box');
+      const countLbl = document.getElementById('dtf-sheet-count-lbl');
+      if (!dtfPrints.length) {
+        if (countLbl) countLbl.textContent = '12″×12″ Stack Preview (0 Sheets)';
+        box.innerHTML = '<div class="w-full text-center text-xs text-gray-500 py-12">Upload artwork to preview 12&Prime;&times;12&Prime; sheet nesting</div>';
+        return;
+      }
+      const expanded = getExpandedDtfPrints();
+      const sheets = nestDtfPrintsInto12x12Sheets(expanded);
+      if (countLbl) countLbl.textContent = `12″×12″ Stack Preview (${sheets.length} Sheet${sheets.length === 1 ? '' : 's'})`;
+      box.innerHTML = sheets.map((s, idx) => {
+        const pct = Math.min(100, (s.usedArea / 144) * 100);
+        const tiles = s.items.map(item => `<div style="width:calc(${Math.min(100, Math.max(22, (item.w / 12) * 100))}% - 4px)" class="rounded bg-amber-500/20 border border-amber-500/60 px-1.5 py-1 text-center"><div class="text-[10px] font-bold text-amber-300 truncate">${escapeHtml(item.label)}</div><div class="text-[9px] text-gray-300 font-mono">${item.w}"×${item.h}"</div></div>`).join('');
+        return `<div class="rounded-lg bg-[#0b0f19] border border-gray-800 p-2 space-y-1.5"><div class="flex justify-between text-[10px] text-gray-400"><span class="font-semibold text-amber-400">Sheet #${idx + 1} (12″×12″)</span><span class="font-mono">${pct.toFixed(0)}% full</span></div><div class="flex flex-wrap gap-1">${tiles}</div></div>`;
+      }).join('');
+    }
+
+    function getDtfQuoteStatus() {
+      if (!dtfPrints.length) return { ready: false, message: 'Add at least one DTF image to calculate your quote.' };
+      const bad = dtfPrints.some(p => !(Number(p.w) > 0) || !(Number(p.h) > 0) || !(Number(p.qty) >= 1));
+      if (bad) return { ready: false, message: 'Set valid width, height, and image count on each uploaded image.' };
+      if (dtfMode === 'shop') {
+        const q = parseInt(document.getElementById('dtf-qty')?.value, 10);
+        if (!(q >= 1)) return { ready: false, message: 'Set Garment Quantity to calculate Shop-Handled pricing.' };
+      }
+      return { ready: true, message: '' };
+    }
+
+    function recalcDtf() {
+      const st = getDtfQuoteStatus();
+      const msg = document.getElementById('dtf-quote-gate-msg');
+      if (msg) { msg.textContent = st.message; msg.classList.toggle('hidden', st.ready); }
+      ['dtf-add-cart-btn', 'dtf-email-btn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.disabled = !st.ready;
+        b.classList.toggle('opacity-50', !st.ready);
+        b.classList.toggle('cursor-not-allowed', !st.ready);
+      });
+      const expanded = getExpandedDtfPrints();
+      const area = expanded.reduce((s, p) => s + p.w * p.h, 0);
+      document.getElementById('dtf-area-out').textContent = `${area.toFixed(1)} sq in`;
+      document.getElementById('dtf-mode-out').textContent = dtfMode === 'diy' ? 'DIY Gang Sheet (Film Only)' : 'Shop-Handled + Pressing';
+      if (!st.ready) {
+        document.getElementById('dtf-sheet-lbl').textContent = 'TBD';
+        document.getElementById('dtf-total-out').textContent = 'TBD';
+        return { ready: false, total: 0 };
+      }
+      const sheets = nestDtfPrintsInto12x12Sheets(expanded);
+      const sheetCount = Math.max(1, sheets.length);
+      const sheetPrice = sheetCount * 5.0;
+      const itemName = getDtfShopItemName();
+      const blankPrice = DTF_INTERNAL_BLANK_COSTS[itemName] ?? 0;
+      const qty = dtfMode === 'shop' ? Math.max(1, parseInt(document.getElementById('dtf-qty')?.value, 10) || 1) : 0;
+      const imgsPer = dtfMode === 'shop' ? qty : 0;
+      const imEl = document.getElementById('dtf-imgs-per');
+      if (dtfMode === 'shop' && imEl) { imEl.value = qty; imEl.readOnly = true; }
+      const total = sheetPrice + (dtfMode === 'shop' ? (blankPrice * qty) + (qty * imgsPer * 5.0) : 0);
+      document.getElementById('dtf-sheet-lbl').textContent = `${sheetCount} × 12″×12″`;
+      document.getElementById('dtf-coverage-lbl').textContent = `Coverage: ${Math.min(100, (area / (sheetCount * 144)) * 100).toFixed(1)}%`;
+      document.getElementById('dtf-total-out').textContent = `$${total.toFixed(2)}`;
+      return { ready: true, total, sheetCount, qty, imgsPer };
+    }
+
+    function addDtfToCart() {
+      const r = recalcDtf();
+      if (!r.ready) { showToast('Complete DTF details first.'); return; }
+      const item = getDtfShopItemName();
+      const place = getDtfPlacementLabel();
+      cart.push({
+        title: `DTF Order (${r.sheetCount}× 12"×12" ${dtfMode === 'diy' ? 'DIY Film' : `Shop-Handled: ${item}`})`,
+        details: dtfMode === 'shop' ? `${item} • ${place} • ${r.qty} garments × ${r.imgsPer} img` : `${dtfPrints.length} artwork sets • Film Only`,
+        price: r.total
+      });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function emailDtfQuote() {
+      const r = recalcDtf();
+      if (!r.ready) { showToast('Complete DTF details first.'); return; }
+      const item = getDtfShopItemName();
+      const place = getDtfPlacementLabel();
+      const body = `Hi Atch&Son,%0D%0AMode: ${dtfMode}%0D%0ASheets: ${r.sheetCount}x 12x12%0D%0A${dtfMode === 'shop' ? `Item: ${encodeURIComponent(item)}%0D%0APlacement: ${encodeURIComponent(place)}%0D%0AGarments: ${r.qty}%0D%0A` : ''}Total: $${r.total.toFixed(2)}`;
+      window.location.href = `mailto:nathan@atchsonembroiderysilkscreening.com?subject=DTF%20Quote%20Request&body=${body}`;
+    }
+
+    // D&D Quote payload (internal studio notes kept in email only)
+    function recalcDnd() {
+      const name = document.getElementById('dnd-name').value.trim() || 'Unnamed Adventurer';
+      const race = document.getElementById('dnd-race').value;
+      const cls = document.getElementById('dnd-class').value;
+      const build = document.getElementById('dnd-build')?.value || 'Heroic Athletic';
+      const armor = document.getElementById('dnd-armor')?.value || 'Plate Armor';
+      const head = document.getElementById('dnd-head')?.value || 'Open Helm';
+      const weapon = document.getElementById('dnd-weapon')?.value || 'Longsword';
+      const pose = document.getElementById('dnd-pose')?.value || 'Heroic Ready Stance';
+      const baseStyle = document.getElementById('dnd-base')?.value || 'No Base';
+      const colors = (document.getElementById('dnd-colors')?.value || '').trim() || 'classic fantasy palette';
+      const notes = (document.getElementById('dnd-notes')?.value || '').trim();
+      const scaleText = document.getElementById('dnd-scale')?.selectedOptions?.[0]?.textContent || '32mm';
+      const finishText = document.getElementById('dnd-finish')?.selectedOptions?.[0]?.textContent || 'Raw 8K Resin';
+      const base = parseFloat(document.getElementById('dnd-scale').value);
+      const finish = parseFloat(document.getElementById('dnd-finish').value);
+      const qty = Math.max(1, parseInt(document.getElementById('dnd-qty').value, 10) || 1);
+      const sub = (base + finish) * qty;
+      const disc = qty >= 4 ? sub * 0.15 : 0;
+      const total = sub - disc;
+      document.getElementById('out-dnd-name').textContent = name;
+      document.getElementById('out-dnd-sub').textContent = `${race} • ${cls} • ${baseStyle}`;
+      document.getElementById('out-dnd-disc').textContent = qty >= 4 ? `-$${disc.toFixed(2)} (15% OFF)` : '4+ minis required';
+      document.getElementById('out-dnd-total').textContent = `$${total.toFixed(2)}`;
+      return { name, race, cls, build, armor, head, weapon, pose, baseStyle, colors, notes, scaleText, finishText, qty, total };
+    }
+
+    function emailDndPipeline() {
+      const r = recalcDnd();
+      const body = encodeURIComponent(
+        `D&D 3D Character Order: ${r.name} (x${r.qty}, ${r.scaleText}, ${r.finishText})\n` +
+        `Build: ${r.build} ${r.race} ${r.cls}\n` +
+        `Gear: ${r.armor}, ${r.head}, ${r.weapon}\n` +
+        `Pose & Base: ${r.pose} | ${r.baseStyle}\n` +
+        `Palette: ${r.colors}\n` +
+        `Notes: ${r.notes || 'None'}\n` +
+        `Est. Total: $${r.total.toFixed(2)}`
+      );
+      window.location.href = `mailto:nathan@atchsonembroiderysilkscreening.com?subject=${encodeURIComponent('D&D 3D Mini Quote: ' + r.name)}&body=${body}`;
+    }
+
+    function addDndToCart() {
+      const r = recalcDnd();
+      cart.push({ title: `D&D Mini: ${r.name} (×${r.qty})`, details: `${r.race} ${r.cls} • ${r.scaleText} • ${r.baseStyle}`, price: r.total });
+      renderCart();
+      toggleCart(true);
+    }
+
+    // Quote Cart drawer
+    function toggleCart(open) {
+      document.getElementById('cart-backdrop').classList.toggle('hidden', !open);
+      document.getElementById('cart-drawer').classList.toggle('translate-x-full', !open);
+    }
+
+    function removeCartItem(i) {
+      cart.splice(i, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      document.getElementById('cart-badge').textContent = cart.length;
+      const list = document.getElementById('cart-items');
+      if (!cart.length) {
+        list.innerHTML = '<p class="text-sm text-gray-400 text-center py-10">Your quote cart is empty.</p>';
+        document.getElementById('cart-total').textContent = '$0.00';
+        return;
+      }
+      list.innerHTML = cart.map((item, idx) =>
+        `<div class="bg-[#0b0f19] border border-gray-800 rounded-xl p-3.5 flex justify-between gap-3"><div><div class="text-sm font-bold text-white">${escapeHtml(item.title)}</div><div class="text-xs text-gray-400 mt-0.5">${escapeHtml(item.details)}</div><div class="text-sm font-mono font-bold text-amber-400 mt-1">$${item.price.toFixed(2)}</div></div><button type="button" onclick="removeCartItem(${idx})" class="text-xs text-gray-500 hover:text-red-400">Remove</button></div>`
+      ).join('');
+      document.getElementById('cart-total').textContent = `$${cart.reduce((s, i) => s + i.price, 0).toFixed(2)}`;
+    }
+
+    function sendCartEmail() {
+      if (!cart.length) { showToast('Add an item first!'); return; }
+      const body = encodeURIComponent(cart.map(i => `- ${i.title} (${i.details}): $${i.price.toFixed(2)}`).join('\n'));
+      window.location.href = `mailto:nathan@atchsonembroiderysilkscreening.com?subject=Quote%20Request&body=${body}`;
+    }
+
+    function resetPreviewDefaults() {
+      cart = [];
+      dtfPrints = [];
+      embArtworkCoverage = null;
+      embDecorationMode = 'artwork';
+      embLocationMode = 'front';
+      embFrontPosition = 'left';
+      embHatZone = 'front';
+      dtfMode = 'diy';
+      dtfShopLoc = 'front';
+      dtfShopFrontPos = 'left';
+      dtfShopHatZone = 'front';
+      dtfShopHatSides = { left: false, right: false };
+      dtfShopGearZone = 'front';
+      const q = document.getElementById('dtf-qty');
+      const im = document.getElementById('dtf-imgs-per');
+      if (q) q.value = '';
+      if (im) im.value = '';
+      setEmbDecorationMode('artwork');
+      setEmbLocation('front');
+      setDtfMode('diy');
+      renderDtfImagePanels();
+      renderDtfPrints();
+      recalcEmb();
+      recalcDtf();
+      recalcDnd();
+      renderCart();
+      showToast('Preview reset to defaults.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHatchFonts();
+      syncDtfShopPlacementTabs();
+      recalcEmb();
+      recalcDtf();
+      recalcDnd();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
