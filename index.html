@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atch&amp;Son Embroidery &amp; 3D Studio | Interactive Preview</title>
+  <title>Atch&amp;Son Embroidery &amp; 3D Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,30 +111,6 @@
     <line x1="100" y1="118" x2="100" y2="156" stroke="#d9e2ec" stroke-width="2.5" stroke-linecap="round"/>
     <ellipse cx="100" cy="123" rx="1.2" ry="3.5" fill="#0d1b2a"/>
   </svg>
-
-  <!-- 1. Preview Editor Toolbar -->
-  <div class="bg-gray-950 text-gray-200 text-xs border-b border-gray-800 px-4 py-2">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">PREVIEW MODE</span>
-        <span id="edit-status-text" class="text-gray-400">Click "Edit Text" to modify headings &amp; copy inline.</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-amber-300 font-semibold border border-gray-700">
-          Edit Text: OFF
-        </button>
-        <button type="button" onclick="openConfigModal()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white font-semibold border border-gray-700">
-          Pricing &amp; Copy
-        </button>
-        <button type="button" onclick="resetPreviewDefaults()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold border border-gray-700">
-          Reset
-        </button>
-        <button type="button" onclick="downloadUpdatedHtml()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">
-          Download HTML
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- 2. Announcement Bar & Sticky Header -->
   <div class="bg-amber-500 text-slate-950 text-xs sm:text-sm font-medium py-2 px-4 border-b border-amber-600/40">
